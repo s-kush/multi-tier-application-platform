@@ -1,0 +1,9 @@
+# Node dependencies
+web/node_modules/
+api/node_modules/
+
+# Environment files
+.env
+
+# Persistent database storage
+data/postgres/
