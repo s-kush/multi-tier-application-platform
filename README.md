@@ -20,6 +20,7 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Internal-only PostgreSQL access
 - Persistent database storage
 - Internal service networking
+- Nginx reverse proxy with centralized routing
 
 ## Architecture
 
@@ -27,28 +28,26 @@ The application currently runs as a containerized multi-tier stack using Docker 
   Client
     |
     v
-+--------+
-|  Web   |
-+--------+
+  Nginx
     |
     v
 +--------+
-|  API   |
-+--------+
-    |
-    v
-+-------------+
-| PostgreSQL  |
-+-------------+
+|        |
+v        v
+Web     API
+         |
+         v
+      Postgres
 ```
 
 ## Service Exposure
 
-| Service | Access |
-| ---     |   ---  |
-| Web     | Public |
-| API     | Public |
-| PostgreSQL | Internal Only |
+| Service    | Access             |
+| ---        |   ---              |
+| Nginx      | Public             | 
+| Web        | Internal via Nginx |
+| API        | Internal via Nginx |
+| PostgreSQL | Internal Only      |
 
 ## Running the Stack
 
