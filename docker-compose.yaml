@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: devops_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      PORT: 3000
+      API_HOST: http://api:3000
+    ports:
+      - "3000:3000"
+    networks:
+      - frontend_net
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: devops_api
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      DB: appdb
+      DBUSER: appuser
+      DBPASS: apppassword
+      DBHOST: db
+      DBPORT: 5432
+    ports:
+      - "5000:3000"
+    networks:
+      - frontend_net
+      - backend_net
+
+  db:
+    image: postgres:14
+    container_name: devops_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+      POSTGRES_DB: appdb
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - backend_net
+
+networks:
+  frontend_net:
+  backend_net:
