@@ -23,6 +23,8 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Nginx reverse proxy with centralized routing
 - Prometheus metrics collection
 - Grafana monitoring dashboards
+- Loki centralized logging
+- Promtail log forwarder
 
 ## Architecture
 
@@ -47,6 +49,8 @@ Web     API
 ```text
 Prometheus - Metrics Collection
 Grafana    - Monitoring Dashboards
+Loki       - Log Aggregator
+Promtail   - Log Forwarder
 ```
 
 ## Service Exposure
@@ -59,7 +63,8 @@ Grafana    - Monitoring Dashboards
 | PostgreSQL | Internal Only      |
 | Prometheus | Internal Only      |
 | Grafana    | Public             |
-
+| Loki       | Internal Only      |
+| Promtail   | Internal Only      |
 
 ## Running the Stack
 
