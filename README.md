@@ -25,6 +25,8 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Grafana monitoring dashboards
 - Loki centralized logging
 - Promtail log forwarder
+- Automated PostgreSQL backups
+- Backup retention cleanup
 
 ## Architecture
 

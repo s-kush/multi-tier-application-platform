@@ -3,7 +3,7 @@ web/node_modules/
 api/node_modules/
 
 # Environment files
-.env
+.env.db
 
 # Persistent storage
 data/

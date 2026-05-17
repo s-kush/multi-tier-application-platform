@@ -25,9 +25,9 @@ services:
       - db
     environment:
       PORT: 3000
-      DB: appdb
-      DBUSER: appuser
-      DBPASS: apppassword
+      DB: cd3tdb
+      DBUSER: cd3tuser
+      DBPASS: cd3tpass
       DBHOST: db
       DBPORT: 5432
     networks:
@@ -38,10 +38,8 @@ services:
     image: postgres:14
     container_name: devops_db
     restart: unless-stopped
-    environment:
-      POSTGRES_USER: appuser
-      POSTGRES_PASSWORD: apppassword
-      POSTGRES_DB: appdb
+    env_file:
+      - .env.db
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     networks:
@@ -105,6 +103,29 @@ services:
     command: -config.file=/etc/promtail/config.yml
     networks:
       - frontend_net
+
+  postgres-backup:
+    image: postgres:14
+    container_name: postgres_backup
+    restart: unless-stopped
+    depends_on:
+      - db
+    env_file:
+      - .env.db
+    environment:
+      POSTGRES_HOST: db
+    volumes:
+      - ./backup/scripts/postgres-backup.sh:/usr/local/bin/postgres-backup.sh:ro
+      - ./data/backups/postgres:/backup/data
+    command: >
+      sh -c "
+        while true; do
+          /usr/local/bin/postgres-backup.sh;
+          sleep 86400;
+        done
+      "
+    networks:
+      - backend_net
 
 networks:
   frontend_net:
