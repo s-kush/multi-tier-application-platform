@@ -21,6 +21,8 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Persistent database storage
 - Internal service networking
 - Nginx reverse proxy with centralized routing
+- Prometheus metrics collection
+- Grafana monitoring dashboards
 
 ## Architecture
 
@@ -40,6 +42,13 @@ Web     API
       Postgres
 ```
 
+## Observability
+
+```text
+Prometheus - Metrics Collection
+Grafana    - Monitoring Dashboards
+```
+
 ## Service Exposure
 
 | Service    | Access             |
@@ -48,6 +57,9 @@ Web     API
 | Web        | Internal via Nginx |
 | API        | Internal via Nginx |
 | PostgreSQL | Internal Only      |
+| Prometheus | Internal Only      |
+| Grafana    | Public             |
+
 
 ## Running the Stack
 
