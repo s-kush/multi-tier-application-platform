@@ -68,6 +68,18 @@ services:
     networks:
       - frontend_net
 
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node_exporter
+    restart: unless-stopped
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    command:
+      - '--path.rootfs=/host'
+    networks:
+      - frontend_net
+
   grafana:
     image: grafana/grafana:latest
     user: "1000:1000"
