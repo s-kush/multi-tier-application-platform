@@ -27,6 +27,7 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Promtail log forwarder
 - Automated PostgreSQL backups
 - Backup retention cleanup
+- Node Exporter host metrics collection
 
 ## Architecture
 
@@ -49,24 +50,26 @@ Web     API
 ## Observability
 
 ```text
-Prometheus - Metrics Collection
-Grafana    - Monitoring Dashboards
-Loki       - Log Aggregator
-Promtail   - Log Forwarder
+Prometheus    - Metrics Collection
+Grafana       - Monitoring Dashboards
+Loki          - Log Aggregator
+Promtail      - Log Forwarder
+Node Exporter - Host Metrics Exporter
 ```
 
 ## Service Exposure
 
-| Service    | Access             |
-| ---        |   ---              |
-| Nginx      | Public             | 
-| Web        | Internal via Nginx |
-| API        | Internal via Nginx |
-| PostgreSQL | Internal Only      |
-| Prometheus | Internal Only      |
-| Grafana    | Public             |
-| Loki       | Internal Only      |
-| Promtail   | Internal Only      |
+|    Service    |      Access        |
+| ---           |   ---              |
+| Nginx         | Public             | 
+| Web           | Internal via Nginx |
+| API           | Internal via Nginx |
+| PostgreSQL    | Internal Only      |
+| Prometheus    | Internal Only      |
+| Grafana       | Public             |
+| Loki          | Internal Only      |
+| Promtail      | Internal Only      |
+| Node-exporter | Internal Only      |
 
 ## Running the Stack
 
