@@ -7,3 +7,6 @@ api/node_modules/
 
 # Persistent storage
 data/
+
+# Ansible
+.vault_pass
