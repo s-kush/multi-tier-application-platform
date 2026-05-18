@@ -28,6 +28,10 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Automated PostgreSQL backups
 - Backup retention cleanup
 - Node Exporter host metrics collection
+- Container healthchecks
+- GitLab CI pipeline validation
+- Ansible-based deployment automation
+- Ansible Vault secret management
 
 ## Architecture
 
@@ -45,6 +49,15 @@ Web     API
          |
          v
       Postgres
+
+---------------- Observability ----------------
+
+Node Exporter ---> Prometheus ---> Grafana
+Docker Logs ---> Promtail -----> Loki -----> Grafana
+
+---------------- Automation ----------------
+
+GitLab CI ---> Ansible ---> Docker Compose Deployment
 ```
 
 ## Observability
@@ -76,3 +89,28 @@ Node Exporter - Host Metrics Exporter
 ```bash
 docker compose up --build -d
 ```
+
+## Deployment
+
+Deployment is automated using Ansible and Docker Compose.
+
+The deployment workflow includes:
+
+- Repository cloning
+- Secret management using Ansible Vault
+- Dynamic environment file generation
+- Docker Compose stack deployment
+- Automated service provisioning
+
+### Run Deployment
+
+```bash
+ansible-playbook -i ansible/inventory.ini ansible/deploy.yml \
+  --ask-pass \
+  --ask-become-pass \
+  --ask-vault-pass
+```
+
+## CI/CD
+
+GitLab CI is used for pipeline validation and container image build verification.

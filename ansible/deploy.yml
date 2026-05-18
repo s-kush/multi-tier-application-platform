@@ -1,0 +1,70 @@
+- hosts: server
+  become: true
+
+  vars_files:
+    - secrets.yml
+
+  tasks:
+    - name: Check Docker exists
+      command: docker --version
+      register: docker_check
+      ignore_errors: true
+      changed_when: false
+
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+      when: docker_check.failed
+
+    - name: Install Git
+      apt:
+        name: git
+        state: present
+
+    - name: Install Docker Compose plugin
+      apt:
+        name: docker-compose-plugin
+        state: present
+
+    - name: Clone application repository
+      git:
+        repo: "https://{{ git_username }}:{{ git_token }}@git.toptal.com/screening-ops/Santosh-kushwaha.git"
+        dest: /opt/devops-app
+        version: main
+        force: yes
+
+    - name: Create application directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - /opt/devops-app/data
+        - /opt/devops-app/data/postgres
+        - /opt/devops-app/data/grafana
+        - /opt/devops-app/data/backups
+        - /opt/devops-app/data/loki
+
+    - name: Set container data directory permissions
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: "1000"
+        group: "1000"
+        mode: '0755'
+      loop:
+        - /opt/devops-app/data/grafana
+        - /opt/devops-app/data/loki
+
+    - name: Generate database environment file
+      template:
+        src: templates/.env.db.j2
+        dest: /opt/devops-app/.env.db
+        mode: '0600'
+
+    - name: Start application stack
+      shell: docker compose up -d --build
+      args:
+        chdir: /opt/devops-app
