@@ -23,8 +23,8 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Nginx reverse proxy with centralized routing
 - Prometheus metrics collection
 - Grafana monitoring dashboards
-- Loki centralized logging
-- Promtail log forwarder
+- Loki centralized container logging
+- Promtail container log forwarder
 - Automated PostgreSQL backups
 - Backup retention cleanup
 - Node Exporter host metrics collection
@@ -52,8 +52,8 @@ Web     API
 ```text
 Prometheus    - Metrics Collection
 Grafana       - Monitoring Dashboards
-Loki          - Log Aggregator
-Promtail      - Log Forwarder
+Loki          - Centralized Log Aggregator
+Promtail      - Container Log Forwarder
 Node Exporter - Host Metrics Exporter
 ```
 
