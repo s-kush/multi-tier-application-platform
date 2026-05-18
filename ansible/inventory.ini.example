@@ -1,0 +1,2 @@
+[server]
+server.example.com ansible_user=username
