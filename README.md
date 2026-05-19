@@ -127,3 +127,8 @@ A sample GitLab CI pipeline configuration is included in `.gitlab-ci.yml.example
 The pipeline validates Docker Compose configuration and container image builds.
 
 Execution requires GitLab runners with Docker-in-Docker support.
+
+
+## Documentation
+
+Presentation materials are available in the `docs/` directory.
