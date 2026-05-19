@@ -84,6 +84,14 @@ Node Exporter - Host Metrics Exporter
 | Promtail      | Internal Only      |
 | Node-exporter | Internal Only      |
 
+
+## Prerequisites
+
+- Docker Engine
+- Docker Compose
+- Git
+- Ansible
+
 ## Running the Stack
 
 ```bash
@@ -100,7 +108,8 @@ The deployment workflow includes:
 - Secret management using Ansible Vault
 - Dynamic environment file generation
 - Docker Compose stack deployment
-- Automated service provisioning
+- Automated contianer orchestration deployment
+- Secrets are securely managed using Ansible Vault
 
 ### Run Deployment
 

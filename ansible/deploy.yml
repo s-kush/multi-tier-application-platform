@@ -5,29 +5,6 @@
     - secrets.yml
 
   tasks:
-    - name: Check Docker exists
-      command: docker --version
-      register: docker_check
-      ignore_errors: true
-      changed_when: false
-
-    - name: Install Docker
-      apt:
-        name: docker.io
-        state: present
-        update_cache: yes
-      when: docker_check.failed
-
-    - name: Install Git
-      apt:
-        name: git
-        state: present
-
-    - name: Install Docker Compose plugin
-      apt:
-        name: docker-compose-plugin
-        state: present
-
     - name: Clone application repository
       git:
         repo: "https://{{ git_username }}:{{ git_token }}@git.toptal.com/screening-ops/Santosh-kushwaha.git"
