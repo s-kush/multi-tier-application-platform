@@ -1,6 +1,7 @@
 stages:
   - validate
   - build
+  - deploy
 
 variables:
   DOCKER_HOST: tcp://docker:2375
@@ -12,7 +13,7 @@ validate:
   services:
     - docker:dind
   script:
-    - docker compose config
+    - docker compose config -q
 
 build-api:
   stage: build
@@ -29,3 +30,10 @@ build-web:
     - docker:dind
   script:
     - docker build -t devops_web ./web
+
+deploy:
+  stage: deploy
+  script:
+    - ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
+  when: manual
+  # Requires runner with ansible, SSH access to target and Vault pass

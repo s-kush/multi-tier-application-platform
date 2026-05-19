@@ -113,4 +113,8 @@ ansible-playbook -i ansible/inventory.ini ansible/deploy.yml \
 
 ## CI/CD
 
-GitLab CI is used for pipeline validation and container image build verification.
+A sample GitLab CI pipeline configuration is included in `.gitlab-ci.yml.example`.
+
+The pipeline validates Docker Compose configuration and container image builds.
+
+Execution requires GitLab runners with Docker-in-Docker support.
