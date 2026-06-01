@@ -7,7 +7,7 @@
   tasks:
     - name: Clone application repository
       git:
-        repo: "https://{{ git_username }}:{{ git_token }}@git.toptal.com/screening-ops/Santosh-kushwaha.git"
+        repo: "https://{{ git_username }}:{{ git_token }}@github.com/s-kush/multi-tier-application-platform.git"
         dest: /opt/devops-app
         version: main
         force: yes
