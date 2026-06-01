@@ -36,4 +36,5 @@ deploy:
   script:
     - ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
   when: manual
-  # Requires runner with ansible, SSH access to target and Vault pass
+  # Requires a runner with ansible installed, SSH access to the target host,
+  # and the Ansible Vault password configured.

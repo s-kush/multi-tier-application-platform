@@ -1,4 +1,4 @@
-# Sample Continuous Delivery 3-Tier application
+# Multi-tier Application Platform
 
 This repository contains a containerized Node.js multi-tier application.
 
@@ -9,6 +9,31 @@ web <=> api <=> db
 ```
 
 The folders `web` and `api` contain the application source code for the frontend and backend services respectively.
+
+## Project Goals
+
+This project demonstrates production-oriented DevOps practices including:
+
+- Infrastructure automation with Ansible
+- Containerized application deployment
+- Centralized monitoring and observability
+- Centralized logging
+- Backup automation and retention
+- CI/CD validation workflows
+- Secret management using Ansible Vault
+
+## Technologies
+
+- Docker & Docker Compose
+- Ansible
+- NGINX
+- PostgreSQL
+- Prometheus
+- Grafana
+- Loki
+- Promtail
+- CI/CD Pipeline
+- Node.js
 
 ## Infrastructure
 
@@ -29,7 +54,7 @@ The application currently runs as a containerized multi-tier stack using Docker 
 - Backup retention cleanup
 - Node Exporter host metrics collection
 - Container healthchecks
-- GitLab CI pipeline validation
+- CI/CD pipeline validation
 - Ansible-based deployment automation
 - Ansible Vault secret management
 
@@ -57,7 +82,7 @@ Docker Logs ---> Promtail -----> Loki -----> Grafana
 
 ---------------- Automation ----------------
 
-GitLab CI ---> Ansible ---> Docker Compose Deployment
+CI/CD Pipeline ---> Ansible ---> Docker Compose Deployment
 ```
 
 ## Observability
@@ -108,7 +133,7 @@ The deployment workflow includes:
 - Secret management using Ansible Vault
 - Dynamic environment file generation
 - Docker Compose stack deployment
-- Automated contianer orchestration deployment
+- Automated container orchestration deployment
 - Secrets are securely managed using Ansible Vault
 
 ### Run Deployment
@@ -122,11 +147,11 @@ ansible-playbook -i ansible/inventory.ini ansible/deploy.yml \
 
 ## CI/CD
 
-A sample GitLab CI pipeline configuration is included in `.gitlab-ci.yml.example`.
+A sample CI/CD pipeline configuration is included for automated validation and build workflows.
 
 The pipeline validates Docker Compose configuration and container image builds.
 
-Execution requires GitLab runners with Docker-in-Docker support.
+Execution requires CI/CD runners with Docker-in-Docker support.
 
 
 ## Documentation
